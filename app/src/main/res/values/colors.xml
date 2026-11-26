@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="azul">#17105F</color>
+    <color name="azul_letra">#20145E</color>
+    <color name="amarillo">#EDB52C</color>
+    <color name="gris">#73738C</color>
+    <color name="gris_2">#A0A0B5</color>
 </resources>
