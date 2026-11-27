@@ -66,45 +66,140 @@
                 android:id="@+id/textView7"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="TextView" />
+                android:layout_marginBottom="@dimen/space_s"
+                android:fontFamily="@font/inter_semibold"
+                android:letterSpacing="0.1"
+                android:text="PROGRAMA DE ESTUDIOS"
+                android:textColor="@color/amarillo_2"
+                android:textSize="@dimen/txt_xxs" />
 
             <TextView
                 android:id="@+id/textView8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="TextView" />
+                android:layout_marginBottom="@dimen/space_s"
+                android:fontFamily="@font/inter"
+                android:text="Computación e Informática"
+                android:textColor="@color/azul_letra"
+                android:textSize="@dimen/txt_l" />
 
             <TextView
                 android:id="@+id/textView9"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="TextView" />
-
+                android:layout_marginBottom="@dimen/space_l"
+                android:fontFamily="@font/inter"
+                android:text="Explora los tres módulos de tu formación profesional."
+                android:textColor="@color/gris"
+                android:textSize="@dimen/txt_xxs" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/c_mod_1"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="109dp"
+                android:layout_marginBottom="@dimen/space_s"
                 android:background="@color/white"
                 android:backgroundTint="@color/white"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardCornerRadius="16dp"
-                app:strokeColor="@color/gris_2"
+                app:cardCornerRadius="@dimen/radius_m"
+                app:strokeColor="@color/white_2"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:orientation="horizontal"
-                    android:padding="20dp">
+                    android:padding="@dimen/space_l">
+
+                    <ImageView
+                        android:id="@+id/imageView33"
+                        android:layout_width="77dp"
+                        android:layout_height="58dp"
+                        android:layout_gravity="center"
+                        android:layout_marginRight="@dimen/space_l"
+                        android:scaleType="fitStart"
+                        app:srcCompat="@drawable/img_mod_1" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/textView100"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter_medium"
+                            android:text="MÓDULO 1 | SEMESTRE I y II"
+                            android:textColor="@color/amarillo_3"
+                            android:textSize="@dimen/txt_xxs"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/textView111"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter_semibold"
+                            android:text="Gestión de Soporte Técnico, Seguridad y Tecnologías de la Información y Comunicación"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_xs" />
+
+                        <TextView
+                            android:id="@+id/textView122"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter"
+                            android:text="Redes · Hardware · Seguridad · TIC"
+                            android:textColor="@color/gris"
+                            android:textSize="@dimen/txt_xxs" />
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/imageView44"
+                        android:layout_width="@dimen/size_s"
+                        android:layout_height="@dimen/size_s"
+                        android:layout_gravity="center"
+                        android:background="@android:color/transparent"
+                        app:srcCompat="@drawable/flecha_derecha" />
+
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/c_mod_2"
+                android:layout_width="match_parent"
+                android:layout_height="109dp"
+                android:layout_marginBottom="@dimen/space_s"
+                android:background="@color/white"
+                android:backgroundTint="@color/white"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardCornerRadius="@dimen/radius_m"
+                app:strokeColor="@color/white_2"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_l">
 
                     <ImageView
                         android:id="@+id/imageView2"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:scaleType="fitStart"
-                        app:srcCompat="@drawable/img_mod_1" />
+                        android:layout_width="77dp"
+                        android:layout_height="58dp"
+                        android:layout_gravity="center"
+                        android:layout_marginRight="@dimen/space_l"
+                        android:scaleType="centerCrop"
+                        app:srcCompat="@drawable/img_mod_2" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -117,36 +212,121 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="TextView" />
+                            android:fontFamily="@font/inter_medium"
+                            android:text="MÓDULO 2 | SEMESTRE III y IV"
+                            android:textColor="@color/amarillo_3"
+                            android:textSize="@dimen/txt_xxs"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/textView11"
-                            android:layout_width="wrap_content"
+                            android:layout_width="196dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="TextView" />
+                            android:fontFamily="@font/inter_semibold"
+                            android:text="Desarrollo de Software y Gestión de Base de Datos"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_xs" />
 
                         <TextView
                             android:id="@+id/textView12"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="TextView" />
+                            android:fontFamily="@font/inter"
+                            android:text="Programación · Análisis · Modelamiento · Bases de datos"
+                            android:textColor="@color/gris"
+                            android:textSize="@dimen/txt_xxs" />
 
                     </LinearLayout>
 
                     <ImageView
                         android:id="@+id/imageView3"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_weight="1"
-                        android:background="@android:color/transparent"
+                        android:layout_width="@dimen/size_s"
+                        android:layout_height="@dimen/size_s"
+                        android:layout_gravity="center"
                         app:srcCompat="@drawable/flecha_derecha" />
 
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/c_mod_3"
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:background="@color/white"
+                android:backgroundTint="@color/white"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardCornerRadius="@dimen/radius_m"
+                app:strokeColor="@color/white_2"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_l">
+
+                    <ImageView
+                        android:id="@+id/imageView4"
+                        android:layout_width="77dp"
+                        android:layout_height="58dp"
+                        android:layout_gravity="center"
+                        android:layout_marginRight="@dimen/space_l"
+                        android:scaleType="centerCrop"
+                        app:srcCompat="@drawable/img_mod_3" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/textView13"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter_medium"
+                            android:text="MÓDULO 3 | SEMESTRE V y VI"
+                            android:textColor="@color/amarillo_3"
+                            android:textSize="@dimen/txt_xxs"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/textView14"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter_semibold"
+                            android:text="Gestión de Aplicaciones para Internet y Producción Multimedia"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_xs" />
+
+                        <TextView
+                            android:id="@+id/textView15"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter"
+                            android:text="Diseño · Web · Apps móviles · Multimedia"
+                            android:textColor="@color/gris"
+                            android:textSize="@dimen/txt_xxs" />
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/imageView5"
+                        android:layout_width="@dimen/size_s"
+                        android:layout_height="@dimen/size_s"
+                        android:layout_gravity="center"
+                        app:srcCompat="@drawable/flecha_derecha" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
 
 

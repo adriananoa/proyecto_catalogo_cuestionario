@@ -10,9 +10,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.card.MaterialCardView;
+
 public class CatalogoActivity extends AppCompatActivity {
 
     ImageButton regresar, inicio;
+    MaterialCardView modulo1, modulo2, modulo3;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,12 +24,20 @@ public class CatalogoActivity extends AppCompatActivity {
 
         regresar=findViewById(R.id.ibtn_regresar);
         inicio=findViewById(R.id.ibtn_casa);
+        modulo1=findViewById(R.id.c_mod_1);
+        modulo2=findViewById(R.id.c_mod_2);
+        modulo3=findViewById(R.id.c_mod_3);
 
         regresar.setOnClickListener(v -> finish());
         inicio.setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
+        });
+
+        modulo1.setOnClickListener(view -> {
+            Intent intent=new Intent(this, DetalleModuloActivity.class);
+
         });
 
     }

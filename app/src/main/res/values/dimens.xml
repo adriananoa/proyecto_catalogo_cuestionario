@@ -1,4 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_l">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_xxl">32dp</dimen>
 
+    <dimen name="size_s">24dp</dimen>
+    <dimen name="size_m">48dp</dimen>
+    <dimen name="size_l">56dp</dimen>
+    <dimen name="size_xl">80dp</dimen>
+    <dimen name="size_xxl">128dp</dimen>
+
+    <dimen name="radius_s">8dp</dimen>
+    <dimen name="radius_m">12dp</dimen>
+    <dimen name="radius_l">16dp</dimen>
+
+    <dimen name="stroke_s">1dp</dimen>
+    <dimen name="stroke_m">3dp</dimen>
+
+    <dimen name="txt_xxs">10sp</dimen>
+    <dimen name="txt_xs">12sp</dimen>
+    <dimen name="txt_s">14sp</dimen>
+    <dimen name="txt_m">16sp</dimen>
+    <dimen name="txt_l">20sp</dimen>
+    <dimen name="txt_xl">24sp</dimen>
+    <dimen name="txt_xxl">28sp</dimen>
 </resources>
