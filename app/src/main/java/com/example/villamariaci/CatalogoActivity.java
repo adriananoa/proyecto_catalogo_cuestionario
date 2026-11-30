@@ -35,9 +35,22 @@ public class CatalogoActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        modulo1.setOnClickListener(view -> {
-            Intent intent=new Intent(this, DetalleModuloActivity.class);
+        modulo1.setOnClickListener(v -> {
+            Intent intent = new Intent(this, DetalleModuloActivity.class);
+            intent.putExtra("modulo", 1);
+            startActivity(intent);
+        });
 
+        modulo2.setOnClickListener(v -> {
+            Intent intent = new Intent(this, DetalleModuloActivity.class);
+            intent.putExtra("modulo", 2);
+            startActivity(intent);
+        });
+
+        modulo3.setOnClickListener(v -> {
+            Intent intent = new Intent(this, DetalleModuloActivity.class);
+            intent.putExtra("modulo", 3);
+            startActivity(intent);
         });
 
     }
