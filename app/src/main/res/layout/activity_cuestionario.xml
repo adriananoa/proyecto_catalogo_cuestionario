@@ -1,10 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
     tools:context=".CuestionarioActivity">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/azul">
+
+        <ImageButton
+            android:id="@+id/ibtn_regresar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:background="@android:color/transparent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/flecha_regresar" />
+
+        <ImageButton
+            android:id="@+id/ibtn_casa"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:background="@android:color/transparent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_casa" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:text="Cuestionario"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ibtn_casa"
+            app:layout_constraintStart_toEndOf="@+id/ibtn_regresar"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_l">
+
+            <TextView
+                android:id="@+id/tvProgreso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_bold"
+                android:text="PREGUNTA 1 DE 12"
+                android:textColor="@color/azul_letra"
+                android:textSize="@dimen/txt_xs" />
+
+            <ProgressBar
+                android:id="@+id/pbProgreso"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:max="12"
+                android:progress="1"
+                android:progressTint="@color/amarillo" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/white_2"
+                app:strokeWidth="@dimen/stroke_s">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_l">
+
+                    <TextView
+                        android:id="@+id/tvModulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="MÓDULO 1"
+                        android:textColor="@color/amarillo_2"
+                        android:textSize="@dimen/txt_xs" />
+
+                    <TextView
+                        android:id="@+id/tvPregunta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Pregunta"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_m" />
+
+                    <RadioGroup
+                        android:id="@+id/rgOpciones"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m">
+
+                        <RadioButton
+                            android:id="@+id/rbA"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/size_m"
+                            android:text="A"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_s" />
+
+                        <RadioButton
+                            android:id="@+id/rbB"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/size_m"
+                            android:text="B"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_s" />
+
+                        <RadioButton
+                            android:id="@+id/rbC"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/size_m"
+                            android:text="C"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_s" />
+
+                        <RadioButton
+                            android:id="@+id/rbD"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/size_m"
+                            android:text="D"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_s" />
+                    </RadioGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSiguiente"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_l"
+                android:layout_marginTop="@dimen/space_xl"
+                android:background="@drawable/btn_azul"
+                android:fontFamily="@font/inter_bold"
+                android:text="Siguiente"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/txt_m" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

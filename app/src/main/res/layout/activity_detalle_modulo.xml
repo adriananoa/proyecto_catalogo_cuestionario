@@ -51,4 +51,254 @@
             app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_l">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/azul"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_l">
+
+                    <TextView
+                        android:id="@+id/tvEtiqueta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="MÓDULO 1"
+                        android:textColor="@color/amarillo"
+                        android:textSize="@dimen/txt_xs" />
+
+                    <TextView
+                        android:id="@+id/tvTitulo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Título del módulo"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/txt_l" />
+
+                    <TextView
+                        android:id="@+id/tvSemestres"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:background="@color/amarillo"
+                        android:fontFamily="@font/inter_bold"
+                        android:paddingHorizontal="@dimen/space_m"
+                        android:paddingVertical="@dimen/space_xs"
+                        android:text="SEMESTRES I Y II"
+                        android:textColor="@color/azul"
+                        android:textSize="@dimen/txt_xs" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/white_2"
+                app:strokeWidth="@dimen/stroke_s">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_l">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Sobre este módulo"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_m" />
+
+                    <TextView
+                        android:id="@+id/tvDescripcion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="Descripción"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_l"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Áreas que abarca"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_m" />
+
+                    <TextView
+                        android:id="@+id/tvAreas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="Áreas"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_l"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Lo que aprenderás"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_m" />
+
+                    <TextView
+                        android:id="@+id/tvAprenderas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="Lo que aprenderás"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_l"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Podrías especializarte en"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_m" />
+
+                    <TextView
+                        android:id="@+id/tvEspecialidades"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="Especialidades"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/white_2"
+                app:strokeWidth="@dimen/stroke_s">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_l">
+
+                    <LinearLayout
+                        android:id="@+id/llDesplegable"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="Unidades didácticas por semestre"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_m" />
+
+                        <TextView
+                            android:id="@+id/tvFlecha"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="▼"
+                            android:textColor="@color/azul_letra"
+                            android:textSize="@dimen/txt_m" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llUnidades"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvTituloSem1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_m"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="Semestre I"
+                            android:textColor="@color/amarillo_2"
+                            android:textSize="@dimen/txt_s" />
+
+                        <TextView
+                            android:id="@+id/tvSem1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:text="Unidades"
+                            android:textColor="@color/gris"
+                            android:textSize="@dimen/txt_s" />
+
+                        <TextView
+                            android:id="@+id/tvTituloSem2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_m"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="Semestre II"
+                            android:textColor="@color/amarillo_2"
+                            android:textSize="@dimen/txt_s" />
+
+                        <TextView
+                            android:id="@+id/tvSem2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:text="Unidades"
+                            android:textColor="@color/gris"
+                            android:textSize="@dimen/txt_s" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPostular"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_l"
+                android:layout_marginTop="@dimen/space_xl"
+                android:background="@drawable/btn_azul"
+                android:fontFamily="@font/inter_bold"
+                android:text="¿Quieres postular?"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/txt_m" />
+
+        </LinearLayout>
+    </ScrollView>
+
 </LinearLayout>

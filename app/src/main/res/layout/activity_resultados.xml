@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ResultadosActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/azul">
+
+        <ImageButton
+            android:id="@+id/ibtn_regresar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:background="@android:color/transparent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/flecha_regresar" />
+
+        <ImageButton
+            android:id="@+id/ibtn_casa"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:background="@android:color/transparent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_casa" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:text="Resultados"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ibtn_casa"
+            app:layout_constraintStart_toEndOf="@+id/ibtn_regresar"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_l">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/azul"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_xl">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="TU PUNTAJE"
+                        android:textColor="@color/amarillo"
+                        android:textSize="@dimen/txt_xs" />
+
+                    <TextView
+                        android:id="@+id/tvPuntaje"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="0 / 12"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/txt_xxl" />
+
+                    <TextView
+                        android:id="@+id/tvMensaje"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Mensaje"
+                        android:textColor="@color/amarillo"
+                        android:textSize="@dimen/txt_l" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/white_2"
+                app:strokeWidth="@dimen/stroke_s">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_l">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Aciertos por módulo"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_m" />
+
+                    <TextView
+                        android:id="@+id/tvM1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:text="Módulo 1: 0 de 4"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+
+                    <TextView
+                        android:id="@+id/tvM2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="Módulo 2: 0 de 4"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+
+                    <TextView
+                        android:id="@+id/tvM3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="Módulo 3: 0 de 4"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/radius_l"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/white_2"
+                app:strokeWidth="@dimen/stroke_s">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_l">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Tu mejor desempeño"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_m" />
+
+                    <TextView
+                        android:id="@+id/tvMejor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:text="Módulo"
+                        android:textColor="@color/gris"
+                        android:textSize="@dimen/txt_s" />
+
+                    <TextView
+                        android:id="@+id/tvVerModulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:fontFamily="@font/inter_bold"
+                        android:padding="@dimen/space_xs"
+                        android:text="Ver módulo →"
+                        android:textColor="@color/azul_letra"
+                        android:textSize="@dimen/txt_s" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCompartir"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_l"
+                android:layout_marginTop="@dimen/space_xl"
+                android:background="@drawable/btn_azul"
+                android:fontFamily="@font/inter_bold"
+                android:text="Compartir por WhatsApp"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/txt_m" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnIntereses"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_l"
+                android:layout_marginTop="@dimen/space_m"
+                android:background="@drawable/btn_amarillo"
+                android:fontFamily="@font/inter_bold"
+                android:text="Descubre tus intereses"
+                android:textAllCaps="false"
+                android:textColor="@color/azul_letra"
+                android:textSize="@dimen/txt_m" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnVolverInicio"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_l"
+                android:layout_marginTop="@dimen/space_m"
+                android:background="@drawable/btn_azul"
+                android:fontFamily="@font/inter_bold"
+                android:text="Volver al inicio"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/txt_m" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
