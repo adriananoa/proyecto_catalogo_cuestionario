@@ -78,7 +78,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/inter_bold"
-                        android:text="TU PUNTAJE"
+                        android:text="TU AFINIDAD CON LA CARRERA"
                         android:textColor="@color/amarillo"
                         android:textSize="@dimen/txt_xs" />
 
@@ -101,6 +101,11 @@
                         android:text="Mensaje"
                         android:textColor="@color/amarillo"
                         android:textSize="@dimen/txt_l" />
+
+                    <TextView
+                        android:id="@+id/txt_msj"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -124,7 +129,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/inter_bold"
-                        android:text="Aciertos por módulo"
+                        android:text="Afinidad por módulo"
                         android:textColor="@color/azul_letra"
                         android:textSize="@dimen/txt_m" />
 
@@ -133,7 +138,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_m"
-                        android:text="Módulo 1: 0 de 4"
+                        android:text="Módulo 1: 0 respuestas"
                         android:textColor="@color/gris"
                         android:textSize="@dimen/txt_s" />
 
@@ -142,7 +147,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_s"
-                        android:text="Módulo 2: 0 de 4"
+                        android:text="Módulo 2: 0 respuestas"
                         android:textColor="@color/gris"
                         android:textSize="@dimen/txt_s" />
 
@@ -151,7 +156,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_s"
-                        android:text="Módulo 3: 0 de 4"
+                        android:text="Módulo 3: 0 respuestas"
                         android:textColor="@color/gris"
                         android:textSize="@dimen/txt_s" />
                 </LinearLayout>
@@ -177,7 +182,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/inter_bold"
-                        android:text="Tu mejor desempeño"
+                        android:text="Tu mayor afinidad"
                         android:textColor="@color/azul_letra"
                         android:textSize="@dimen/txt_m" />
 
@@ -203,29 +208,38 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:text="Es una orientación, no un examen: los tres módulos forman parte de la carrera."
+                android:textColor="@color/gris"
+                android:textSize="@dimen/txt_s" />
+
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnCompartir"
+                android:id="@+id/btnContactanos"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/size_l"
                 android:layout_marginTop="@dimen/space_xl"
                 android:background="@drawable/btn_azul"
                 android:fontFamily="@font/inter_bold"
-                android:text="Compartir por WhatsApp"
+                android:text="Contáctanos por WhatsApp"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="@dimen/txt_m" />
 
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnIntereses"
+                android:id="@+id/btncatalogo"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/size_l"
                 android:layout_marginTop="@dimen/space_m"
                 android:background="@drawable/btn_amarillo"
                 android:fontFamily="@font/inter_bold"
-                android:text="Descubre tus intereses"
+                android:text="Ver catálogo de especialidades"
                 android:textAllCaps="false"
                 android:textColor="@color/azul_letra"
-                android:textSize="@dimen/txt_m" />
+                android:textSize="@dimen/txt_m"
+                android:visibility="gone" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnVolverInicio"

@@ -19,16 +19,18 @@ import androidx.core.view.WindowInsetsCompat;
 public class CuestionarioActivity extends AppCompatActivity {
 
     ImageButton regresar, inicio;
-    TextView tvProgreso, tvModulo, tvPregunta;
+    TextView tvProgreso, tvPregunta;
     ProgressBar pbProgreso;
     RadioGroup rgOpciones;
     RadioButton rbA, rbB, rbC, rbD;
     Button btnSiguiente;
 
     int pregunta = 1;
-    int aciertosM1 = 0;
-    int aciertosM2 = 0;
-    int aciertosM3 = 0;
+    int puntosM1 = 0;
+    int puntosM2 = 0;
+    int puntosM3 = 0;
+
+    int mA, mB, mC, mD;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,7 +40,6 @@ public class CuestionarioActivity extends AppCompatActivity {
         regresar = findViewById(R.id.ibtn_regresar);
         inicio = findViewById(R.id.ibtn_casa);
         tvProgreso = findViewById(R.id.tvProgreso);
-        tvModulo = findViewById(R.id.tvModulo);
         tvPregunta = findViewById(R.id.tvPregunta);
         pbProgreso = findViewById(R.id.pbProgreso);
         rgOpciones = findViewById(R.id.rgOpciones);
@@ -58,30 +59,29 @@ public class CuestionarioActivity extends AppCompatActivity {
         mostrarPregunta();
 
         btnSiguiente.setOnClickListener(v -> {
-            int elegida = 0;
+
+            int modulo = -1;
             if (rbA.isChecked()) {
-                elegida = 1;
+                modulo = mA;
             } else if (rbB.isChecked()) {
-                elegida = 2;
+                modulo = mB;
             } else if (rbC.isChecked()) {
-                elegida = 3;
+                modulo = mC;
             } else if (rbD.isChecked()) {
-                elegida = 4;
+                modulo = mD;
             }
 
-            if (elegida == 0) {
+            if (modulo == -1) {
                 Toast.makeText(this, "Elige una opción", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            if (elegida == respuestaCorrecta()) {
-                if (pregunta <= 4) {
-                    aciertosM1++;
-                } else if (pregunta <= 8) {
-                    aciertosM2++;
-                } else {
-                    aciertosM3++;
-                }
+            if (modulo == 1) {
+                puntosM1++;
+            } else if (modulo == 2) {
+                puntosM2++;
+            } else if (modulo == 3) {
+                puntosM3++;
             }
 
             if (pregunta < 12) {
@@ -89,55 +89,19 @@ public class CuestionarioActivity extends AppCompatActivity {
                 mostrarPregunta();
             } else {
                 Intent intent = new Intent(this, ResultadosActivity.class);
-                intent.putExtra("aciertosM1", aciertosM1);
-                intent.putExtra("aciertosM2", aciertosM2);
-                intent.putExtra("aciertosM3", aciertosM3);
+                intent.putExtra("puntosM1", puntosM1);
+                intent.putExtra("puntosM2", puntosM2);
+                intent.putExtra("puntosM3", puntosM3);
                 startActivity(intent);
                 finish();
             }
         });
     }
 
-    int respuestaCorrecta() {
-        if (pregunta == 1) {
-            return 2;
-        } else if (pregunta == 2) {
-            return 3;
-        } else if (pregunta == 3) {
-            return 4;
-        } else if (pregunta == 4) {
-            return 1;
-        } else if (pregunta == 5) {
-            return 2;
-        } else if (pregunta == 6) {
-            return 3;
-        } else if (pregunta == 7) {
-            return 1;
-        } else if (pregunta == 8) {
-            return 4;
-        } else if (pregunta == 9) {
-            return 2;
-        } else if (pregunta == 10) {
-            return 3;
-        } else if (pregunta == 11) {
-            return 4;
-        } else {
-            return 1;
-        }
-    }
-
     void mostrarPregunta() {
         tvProgreso.setText("PREGUNTA " + pregunta + " DE 12");
         pbProgreso.setProgress(pregunta);
         rgOpciones.clearCheck();
-
-        if (pregunta <= 4) {
-            tvModulo.setText("MÓDULO 1");
-        } else if (pregunta <= 8) {
-            tvModulo.setText("MÓDULO 2");
-        } else {
-            tvModulo.setText("MÓDULO 3");
-        }
 
         if (pregunta == 12) {
             btnSiguiente.setText("Ver resultados");
@@ -146,77 +110,125 @@ public class CuestionarioActivity extends AppCompatActivity {
         }
 
         if (pregunta == 1) {
-            tvPregunta.setText("¿Qué función cumple un router en una red?");
-            rbA.setText("Almacenar los archivos de los usuarios");
-            rbB.setText("Conectar redes y dirigir el tráfico entre ellas");
-            rbC.setText("Proteger la computadora de virus");
-            rbD.setText("Aumentar la memoria de la computadora");
+            tvPregunta.setText("Si tuvieras que elegir una actividad para el fin de semana, ¿cuál preferirías?");
+            rbA.setText("Arreglar una computadora o instalar el internet de la casa");
+            mA = 1;
+            rbB.setText("Preparar un plato nuevo para la familia");
+            mB = 0;
+            rbC.setText("Diseñar un afiche o dibujar en la computadora");
+            mC = 3;
+            rbD.setText("Cuidar las plantas del jardín");
+            mD = 0;
         } else if (pregunta == 2) {
-            tvPregunta.setText("¿Cuál es una buena medida de seguridad informática?");
-            rbA.setText("Usar la misma contraseña en todas las cuentas");
-            rbB.setText("Compartir tu clave con tus amigos");
-            rbC.setText("Usar contraseñas largas y distintas");
-            rbD.setText("Desactivar el antivirus");
+            tvPregunta.setText("¿Qué te llama más la atención de un celular?");
+            rbA.setText("Cómo se crea una aplicación");
+            mA = 2;
+            rbB.setText("Cómo se conecta al Wi-Fi y a Internet");
+            mB = 1;
+            rbC.setText("Qué marca está de moda y cuánto cuesta");
+            mC = 0;
+            rbD.setText("Nada en especial, solo lo uso para llamar");
+            mD = 0;
         } else if (pregunta == 3) {
-            tvPregunta.setText("¿Qué componente se considera el \"cerebro\" de una computadora?");
-            rbA.setText("El monitor");
-            rbB.setText("El disco duro");
-            rbC.setText("La fuente de poder");
-            rbD.setText("El procesador (CPU)");
+            tvPregunta.setText("¿Qué trabajo te gustaría hacer?");
+            rbA.setText("Ayudar a las personas en un hospital");
+            mA = 0;
+            rbB.setText("Crear páginas web para negocios");
+            mB = 3;
+            rbC.setText("Guardar y organizar los datos de una empresa");
+            mC = 2;
+            rbD.setText("Enseñar a niños en una escuela");
+            mD = 0;
         } else if (pregunta == 4) {
-            tvPregunta.setText("¿Qué hace un técnico de soporte?");
-            rbA.setText("Atiende y soluciona problemas de equipos y sistemas");
-            rbB.setText("Diseña logotipos para empresas");
-            rbC.setText("Edita videos para redes sociales");
-            rbD.setText("Escribe manuales de cocina");
+            tvPregunta.setText("¿Qué área de una empresa te interesaría más?");
+            rbA.setText("La que mantiene las computadoras y la red");
+            mA = 1;
+            rbB.setText("La de ventas y atención al cliente");
+            mB = 0;
+            rbC.setText("La que crea los sistemas y programas");
+            mC = 2;
+            rbD.setText("La de contabilidad");
+            mD = 0;
         } else if (pregunta == 5) {
-            tvPregunta.setText("¿Para qué se utiliza una clave primaria en una tabla?");
-            rbA.setText("Para cambiar el color de la tabla");
-            rbB.setText("Para identificar de forma única cada registro");
-            rbC.setText("Para borrar los datos repetidos");
-            rbD.setText("Para conectar la tabla a Internet");
+            tvPregunta.setText("¿Qué prefieres hacer con una computadora?");
+            rbA.setText("Editar fotos y crear diseños");
+            mA = 3;
+            rbB.setText("Escribir cartas y llevar cuentas");
+            mB = 0;
+            rbC.setText("Instalar y configurar programas y equipos");
+            mC = 1;
+            rbD.setText("Solo jugar o ver videos");
+            mD = 0;
         } else if (pregunta == 6) {
-            tvPregunta.setText("¿Qué es un algoritmo?");
-            rbA.setText("Un tipo de monitor");
-            rbB.setText("Un virus informático");
-            rbC.setText("Una secuencia ordenada de pasos para resolver un problema");
-            rbD.setText("Un cable de red");
+            tvPregunta.setText("¿Qué reto te gustaría resolver?");
+            rbA.setText("Cómo hacer que un sitio web se vea atractivo para vender");
+            mA = 3;
+            rbB.setText("Cómo evitar que se pierdan los datos de una tienda");
+            mB = 2;
+            rbC.setText("Cómo construir una casa resistente");
+            mC = 0;
+            rbD.setText("Cómo curar a un animal enfermo");
+            mD = 0;
         } else if (pregunta == 7) {
-            tvPregunta.setText("¿Qué lenguaje se usa para consultar bases de datos?");
-            rbA.setText("SQL");
-            rbB.setText("HTML");
-            rbC.setText("CSS");
-            rbD.setText("JPG");
+            tvPregunta.setText("¿Qué herramienta te gustaría aprender a usar?");
+            rbA.setText("Un taladro y herramientas de carpintería");
+            mA = 0;
+            rbB.setText("Un programa para crear animaciones y videos");
+            mB = 3;
+            rbC.setText("Una máquina de coser");
+            mC = 0;
+            rbD.setText("Un destornillador y piezas de computadora");
+            mD = 1;
         } else if (pregunta == 8) {
-            tvPregunta.setText("¿Cuál de estas opciones es un lenguaje de programación?");
-            rbA.setText("Excel");
-            rbB.setText("Wi-Fi");
-            rbC.setText("Windows");
-            rbD.setText("Java");
+            tvPregunta.setText("Si te piden ayuda en una empresa, ¿qué preferirías hacer?");
+            rbA.setText("Atender a los clientes en el mostrador");
+            mA = 0;
+            rbB.setText("Armar un sistema que guarde las ventas del día");
+            mB = 2;
+            rbC.setText("Dejar lista la red y las computadoras de la oficina");
+            mC = 1;
+            rbD.setText("Llevar el control del almacén");
+            mD = 0;
         } else if (pregunta == 9) {
-            tvPregunta.setText("¿Qué lenguaje se usa para estructurar el contenido de una página web?");
-            rbA.setText("SQL");
-            rbB.setText("HTML");
-            rbC.setText("MP3");
-            rbD.setText("HDMI");
+            tvPregunta.setText("¿Qué curso te animaría más?");
+            rbA.setText("Programación básica");
+            mA = 2;
+            rbB.setText("Primeros auxilios");
+            mB = 0;
+            rbC.setText("Cocina y repostería");
+            mC = 0;
+            rbD.setText("Diseño de páginas web y apps móviles");
+            mD = 3;
         } else if (pregunta == 10) {
-            tvPregunta.setText("¿Cuál de estas es una herramienta de diseño gráfico?");
-            rbA.setText("Excel");
-            rbB.setText("Un antivirus");
-            rbC.setText("Photoshop");
-            rbD.setText("Un router");
+            tvPregunta.setText("¿Qué te da más curiosidad?");
+            rbA.setText("Cómo funciona por dentro una computadora");
+            mA = 1;
+            rbB.setText("Cómo funciona el motor de un auto");
+            mB = 0;
+            rbC.setText("Cómo una app guarda tus datos y los muestra");
+            mC = 2;
+            rbD.setText("Cómo se construye un edificio");
+            mD = 0;
         } else if (pregunta == 11) {
-            tvPregunta.setText("¿Qué es una aplicación móvil?");
-            rbA.setText("Un cable para cargar el celular");
-            rbB.setText("Un tipo de chip de Internet");
-            rbC.setText("Un navegador que solo funciona en PC");
-            rbD.setText("Un programa que se ejecuta en celulares o tabletas");
+            tvPregunta.setText("¿Cómo te gustaría trabajar?");
+            rbA.setText("Creando contenido: afiches, videos y páginas");
+            mA = 3;
+            rbB.setText("Viajando como guía de turismo");
+            mB = 0;
+            rbC.setText("Dando soporte a personas con problemas en sus equipos");
+            mC = 1;
+            rbD.setText("En el campo, cultivando la tierra");
+            mD = 0;
         } else {
-            tvPregunta.setText("¿Qué es el comercio electrónico?");
-            rbA.setText("La compra y venta de productos o servicios por Internet");
-            rbB.setText("La reparación de equipos electrónicos");
-            rbC.setText("La instalación de cables de red");
-            rbD.setText("El diseño de circuitos eléctricos");
+            tvPregunta.setText("¿Qué se te da mejor?");
+            rbA.setText("Ordenar ideas y resolver problemas lógicos paso a paso");
+            mA = 2;
+            rbB.setText("Convencer y vender productos");
+            mB = 0;
+            rbC.setText("Imaginar y dibujar ideas creativas");
+            mC = 3;
+            rbD.setText("Hacer deporte y ejercicio");
+            mD = 0;
         }
 
     }

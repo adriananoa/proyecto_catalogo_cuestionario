@@ -1,8 +1,10 @@
 package com.example.villamariaci;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -18,6 +20,7 @@ public class DetalleModuloActivity extends AppCompatActivity {
     ImageButton regresar, inicio;
     TextView tvEtiqueta, tvTitulo, tvSemestres, tvDescripcion, tvAreas, tvAprenderas, tvEspecialidades, tvTituloSem1, tvSem1, tvTituloSem2, tvSem2, tvFlecha;
     LinearLayout llDesplegable, llUnidades;
+    Button btnPostular;
 
 
     @Override
@@ -41,6 +44,7 @@ public class DetalleModuloActivity extends AppCompatActivity {
         tvFlecha = findViewById(R.id.tvFlecha);
         llDesplegable = findViewById(R.id.llDesplegable);
         llUnidades = findViewById(R.id.llUnidades);
+        btnPostular = findViewById(R.id.btnPostular);
 
         regresar.setOnClickListener(v -> finish());
         inicio.setOnClickListener(v -> {
@@ -98,6 +102,12 @@ public class DetalleModuloActivity extends AppCompatActivity {
             tvTituloSem2.setText("Semestre VI");
             tvSem2.setText("• Aplicaciones móviles\n• Comercio electrónico\n• Producción audiovisual\n• Taller de programación web");
         }
+
+        btnPostular.setOnClickListener(view -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("https://iestpvillamaria.edu.pe/"));
+            startActivity(intent);
+        });
 
     }
 }

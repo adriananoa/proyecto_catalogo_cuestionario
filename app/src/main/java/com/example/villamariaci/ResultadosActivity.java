@@ -1,23 +1,20 @@
 package com.example.villamariaci;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class ResultadosActivity extends AppCompatActivity {
 
     ImageButton regresar, inicio;
-    TextView tvPuntaje, tvMensaje, tvM1, tvM2, tvM3, tvMejor, tvVerModulo;
-    Button btnCompartir, btnIntereses, btnVolverInicio;
+    TextView tvPuntaje, tvMensaje, tvM1, tvM2, tvM3, tvMejor, tvVerModulo, txt_msj;
+    Button btnContactanos, btnVolverInicio, btn_catalogo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,22 +30,25 @@ public class ResultadosActivity extends AppCompatActivity {
         tvM3 = findViewById(R.id.tvM3);
         tvMejor = findViewById(R.id.tvMejor);
         tvVerModulo = findViewById(R.id.tvVerModulo);
-        btnCompartir = findViewById(R.id.btnCompartir);
-        btnIntereses = findViewById(R.id.btnIntereses);
+        txt_msj = findViewById(R.id.txt_msj);
+        btnContactanos = findViewById(R.id.btnContactanos);
         btnVolverInicio = findViewById(R.id.btnVolverInicio);
+        btn_catalogo = findViewById(R.id.btncatalogo);
 
-        int m1 = getIntent().getIntExtra("aciertosM1", 0);
-        int m2 = getIntent().getIntExtra("aciertosM2", 0);
-        int m3 = getIntent().getIntExtra("aciertosM3", 0);
+        int m1 = getIntent().getIntExtra("puntosM1", 0);
+        int m2 = getIntent().getIntExtra("puntosM2", 0);
+        int m3 = getIntent().getIntExtra("puntosM3", 0);
         int total = m1 + m2 + m3;
 
         tvPuntaje.setText(total + " / 12");
-        tvM1.setText("Módulo 1: " + m1 + " de 4");
-        tvM2.setText("Módulo 2: " + m2 + " de 4");
-        tvM3.setText("Módulo 3: " + m3 + " de 4");
+        tvM1.setText("Módulo 1: " + m1 + (m1 == 1 ? " respuesta" : " respuestas"));
+        tvM2.setText("Módulo 2: " + m2 + (m2 == 1 ? " respuesta" : " respuestas"));
+        tvM3.setText("Módulo 3: " + m3 + (m3 == 1 ? " respuesta" : " respuestas"));
 
         if (total <= 4) {
             tvMensaje.setText("Sigue explorando");
+            txt_msj.setText("Tus gustos apuntan a otras áreas, y está bien. Aun así, conocer la carrera no te cuesta nada.");
+            btn_catalogo.setVisibility(View.VISIBLE);
         } else if (total <= 8) {
             tvMensaje.setText("¡Vas bien!");
         } else {
@@ -81,19 +81,21 @@ public class ResultadosActivity extends AppCompatActivity {
         inicio.setOnClickListener(v -> irAlInicio());
         btnVolverInicio.setOnClickListener(v -> irAlInicio());
 
-        btnIntereses.setOnClickListener(v -> {
-            Intent intent = new Intent(this, InteresesActivity.class);
+        btnContactanos.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("https://wa.me/51965409306?text=Hola, quiero información sobre la carrera de Computación e Informática"));
             startActivity(intent);
         });
 
-
-
+        btn_catalogo.setOnClickListener(view -> {
+            Intent intent = new Intent(this, CatalogoActivity.class);
+            startActivity(intent);
+        });
     }
 
     void irAlInicio() {
         Intent intent = new Intent(this, MainActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(intent);
-
     }
 }

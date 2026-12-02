@@ -255,7 +255,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/c_mod_3"
                 android:layout_width="match_parent"
-                android:layout_height="106dp"
+                android:layout_height="113dp"
                 android:background="@color/white"
                 android:backgroundTint="@color/white"
                 android:clickable="true"

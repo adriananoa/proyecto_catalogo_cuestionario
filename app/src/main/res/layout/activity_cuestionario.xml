@@ -100,7 +100,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/inter_bold"
-                        android:text="MÓDULO 1"
+                        android:text="DESCUBRE TU PERFIL"
                         android:textColor="@color/amarillo_2"
                         android:textSize="@dimen/txt_xs" />
 
